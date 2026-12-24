@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0a16">
+<title>KRAD BASIC • Signal 1.0.2 by Luminosity</title>
+<meta name="description" content="Write and run BASIC in your browser. Design forms, explore old VB6 projects and export apps. Free offline editions for Windows, macOS and Linux.">
+<meta property="og:title" content="KRAD BASIC • Signal">
+<meta property="og:description" content="A free BASIC workbench from Detroit. Run your first program in a browser, then take the whole thing offline.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230a0a16' rx='3'/%3E%3Cpath fill='%23cbff50' d='M2 3h2v4l3-4h3L6 8l4 5H7L4 9v4H2zm7 2h3l3 3-3 3H9l3-3z'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--bg:#0a0a16;--paper:#fff8eb;--lime:#cdff52;--pink:#ff74bc;--aqua:#6aebef;--muted:#bcbdd4;--line:#2c2e44;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+html{scroll-padding:30px}
+body{margin:0;background:var(--bg);color:var(--paper);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--lime)}
+a:focus-visible{outline:3px solid var(--aqua);outline-offset:5px}
+[hidden]{display:none!important}
+.wrap{width:min(1120px,88%);margin-inline:auto}
+.ico{flex:none;width:22px;height:22px;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;fill:none;vertical-align:middle}
+.skip{position:fixed;z-index:10;left:16px;top:-100px;background:var(--lime);color:var(--bg);padding:10px}
+.skip:focus{top:10px}
+header{border-bottom:1px solid var(--line);background:#0b0b16}
+nav,.logo,.navlinks,.navlinks a,.buttons,.btn,.version,.sectionline,.credit,.footlinks,.footlinks a{display:flex;align-items:center}
+nav{min-height:74px;justify-content:space-between}
+.logo{gap:11px;font:900 16px var(--mono);letter-spacing:.1em}
+.logo svg{width:36px;height:36px}
+.navlinks{gap:clamp(18px,3vw,38px);font-size:14px;font-weight:620;color:#dcdbed}
+.navlinks a,.footlinks a{gap:8px}
+.navlinks .ico,.footlinks .ico{width:17px;height:17px}
+.support{color:var(--pink)}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid #343146;background:linear-gradient(120deg,#0a0a16,#100d21)}
+.scene{position:absolute;z-index:-1;left:calc(50% - 215px);top:0;bottom:0;width:max(920px,50% + 215px);mask-image:linear-gradient(90deg,transparent 5%,#0003 19%,#000 39%);background:radial-gradient(ellipse at 49% 55%,#ae3176,#362055 45%,#0b0b18 80%)}
+canvas{width:100%;height:100%;display:block}
+.scene:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 3px,#10062716 3px 4px);pointer-events:none}
+.heart{position:absolute;top:39%;left:49%;width:36%;transform:translate(-50%,-50%);filter:drop-shadow(0 6px #210f3980) drop-shadow(0 0 16px #ec247477)}
+.heart svg{display:block;width:100%}
+.intro{padding-block:60px 64px}
+.version{color:var(--lime);font:700 13px/1.4 var(--mono);letter-spacing:.125em;gap:12px}
+.version:before{content:"";width:8px;height:8px;background:currentColor;box-shadow:0 0 13px #caff50a8}
+.version span{color:#aaa8c6;font-weight:500;letter-spacing:.09em}
+h1{display:grid;gap:8px;width:min(370px,36vw);margin:25px 0 29px 14px;transform:skew(-9deg)}
+h1 svg{display:block;width:100%;fill:var(--lime);filter:drop-shadow(0 5px #496028)}
+h1 svg:first-child{width:86.1%;fill:var(--paper);filter:drop-shadow(0 5px #584c72)}
+.intro p{max-width:min(446px,43vw);margin:0;color:#dfddeb;font-size:clamp(17px,1.4vw,20px);line-height:1.53;text-wrap:balance}
+.buttons{margin-top:29px;gap:13px}
+.btn{justify-content:center;gap:10px;min-height:52px;padding:0 21px;border:1px solid #585774;border-radius:8px;font-weight:700;background:#121224e8}
+.btn:hover{border-color:var(--lime)}
+.btn .ico{width:19px;height:19px}
+.primary{color:#11160a;background:var(--lime);border-color:var(--lime);box-shadow:0 3px 0 #77952a}
+.primary:hover{color:#0a0a16;background:#e1ff97}
+.primary:active{transform:translateY(2px);box-shadow:none}
+.block{padding-block:46px 51px}
+h2,h3,p{margin:0}
+h2{font-size:clamp(26px,2.4vw,32px);line-height:1.2;letter-spacing:-.045em;font-weight:740}
+h2:after{content:"_";font:800 .9em var(--mono);color:var(--lime);margin-left:3px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);margin-top:30px;gap:5%}
+.steps article{--accent:var(--lime)}
+.steps article:nth-child(2){--accent:var(--aqua)}
+.steps article:nth-child(3){--accent:var(--pink)}
+h3{display:flex;align-items:center;gap:12px;font-size:18px;line-height:1.35;letter-spacing:-.02em}
+h3 svg{color:var(--accent)}
+.steps p,.note{color:var(--muted);margin-top:10px;font-size:15px;line-height:1.65}
+strong{color:#edeefa;font-weight:650}
+code,kbd{font:500 .94em var(--mono);color:#efebfa}
+kbd{border:1px solid #45465b;background:#19192b;padding:.03em .34em;border-radius:4px}
+#downloads{border-block:1px solid var(--line);background:#10101e}
+.sectionline,.credit{justify-content:space-between;gap:16px;flex-wrap:wrap}
+.minor{color:var(--aqua);font:600 13px/1.5 var(--mono)}
+.minor .ico{margin-right:7px;width:16px;height:16px}
+.editions{display:grid;grid-template-columns:1fr 1fr;column-gap:36px;list-style:none;padding:0;margin:28px 0 0}
+.editions li{border-top:1px solid #343348}
+.editions a{padding:20px 4px;display:flex;align-items:center;gap:16px;height:100%}
+.editions .ico{color:#a9a7c7}
+.editions .arrow{color:var(--lime);width:19px}
+.edition{flex:1;display:grid;gap:5px;font-size:14px;color:var(--muted);line-height:1.47}
+.edition strong{font-size:17px;letter-spacing:-.02em}
+.size{text-align:right;display:grid;gap:4px;color:#ecebfd;font:600 13px var(--mono)}
+.size small{font-size:12px;font-weight:400;color:#aaaac3}
+.editions a:hover strong,.editions a:hover .ico{color:var(--lime)}
+.note{border-top:1px solid #343348;padding-top:22px;font-size:14px}
+.steps a,.note a,footer a{text-decoration:underline;text-decoration-color:#777892;text-underline-offset:4px}
+footer{font-size:14px;color:var(--muted)}
+.credit{padding-block:34px}
+.footlinks{flex-wrap:wrap;gap:12px 22px}
+@media(min-width:1650px){.scene{width:1080px;mask-image:linear-gradient(90deg,transparent 8%,#0003 20%,#000 38%,#000 78%,transparent)}}
+@media(max-width:1100px){
+.scene{width:82vw;left:25vw;mask-image:linear-gradient(90deg,transparent 11%,#0003 23%,#000 41%)}
+.intro{padding-block:52px}
+.btn{font-size:15px;min-height:48px;padding:0 15px}
+.steps{gap:3%}
+.editions{column-gap:26px}
+.editions a{gap:12px}
+}
+@media(max-width:900px){
+.wrap{width:90%}
+.scene{left:29vw;width:86vw}
+.editions{grid-template-columns:1fr}
+.steps{grid-template-columns:1fr;gap:22px}
+.steps p{margin:5px 0 0 34px}
+.navlinks{gap:20px}
+.navlinks a{font-size:13px}
+.intro p{max-width:45vw}
+.btn{padding:0 13px;gap:8px;font-size:14px}
+.logo{font-size:14px}
+}
+@media(max-width:720px){
+nav{min-height:62px}
+.logo{gap:8px;letter-spacing:.07em;font-size:13px}
+.logo svg{width:29px;height:29px}
+.navlinks{gap:18px}
+.navlinks .quick,.navlinks .get{display:none}
+.scene{left:0;top:0;right:0;bottom:auto;width:100%;height:clamp(213px,58vw,310px);mask-image:linear-gradient(#000 75%,transparent)}
+.heart{width:min(39%,223px)}
+.intro{padding:clamp(204px,55vw,292px) 0 36px;text-align:center}
+.version,.buttons{justify-content:center}
+.version{font-size:11px}
+h1{width:min(70vw,295px);margin:18px auto 23px;gap:6px}
+.intro p{margin:auto;max-width:430px;font-size:16px;text-wrap:balance}
+.buttons{margin-top:22px;gap:11px}
+.block{padding-block:32px}
+.steps{margin-top:24px}
+.editions{margin-top:22px}
+.editions a{padding:17px 0}
+.editions .ico:not(.arrow){display:none}
+.edition strong{font-size:16px}
+.sectionline{gap:10px}
+.minor{font-size:12px}
+.credit{padding-block:26px}
+}
+@media(max-width:380px){
+.navlinks{gap:12px}
+.navlinks a{gap:4px;font-size:12px}
+.buttons{flex-direction:column}
+.btn{width:100%}
+.editions a{gap:9px}
+.size small{font-size:11px}
+}
+@media(prefers-reduced-motion:no-preference){
+.heart{animation:hovering 4.8s ease-in-out 1}
+@keyframes hovering{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,calc(-50% - 7px))}}
+.btn{transition:background-color .16s,border-color .16s}
+}
+
+.soon{display:flex;gap:30px;align-items:center;justify-content:space-between;padding-block:38px;border-bottom:1px solid var(--line)}
+.soon p{max-width:660px;color:var(--muted);font-size:15px;margin-top:12px;text-wrap:pretty}
+.soon h2{font-size:24px}
+.soon h2:after{color:var(--pink)}
+.soon .btn{color:var(--pink);border-color:#934a78;flex:none}
+.soon .btn:hover{background:#361732;border-color:var(--pink)}
+#run{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+#run iframe{flex:1;width:100%;min-height:0;border:0}
+.livebar{min-height:34px;padding:0 14px;display:flex;gap:18px;align-items:center;background:#0a0a16;border-bottom:1px solid var(--line);color:var(--muted);font:600 12px var(--mono)}
+.livebar a{display:flex;align-items:center;min-height:34px}
+.livebar a:first-child{color:var(--lime)}
+.livebar a:last-child{margin-left:auto}
+#boot{position:absolute;inset:35px 0 0;display:grid;place-items:center;overflow:auto;background:radial-gradient(ellipse at 60% 85%,#251338,var(--bg) 75%)}
+.console{width:min(460px,86%);padding:24px 0}
+.console h2{margin:16px 0}
+.console p{color:var(--muted);margin:10px 0}
+.console p a{color:var(--aqua);text-decoration:underline}
+.console button{cursor:pointer;font:600 15px system-ui;color:var(--paper);margin-top:20px}
+#local{display:block;margin-top:20px;font:600 14px/1.5 var(--mono);color:var(--aqua)}
+#local input{display:block;margin:10px 0;max-width:100%;color:var(--paper)}
+#local ::file-selector-button{cursor:pointer;padding:8px;border:0;background:var(--lime);color:#111;border-radius:5px}
+noscript p{background:#331f36;color:#ffecf7;padding:12px}
+@media(max-width:720px){
+  .soon{flex-direction:column;align-items:flex-start;gap:18px;padding-block:28px}
+  .livebar{padding:0 10px;gap:10px;min-height:38px}
+  .livebar span{display:none}
+  #boot{top:39px}
+}
+</style>
+</head>
+<body id="top">
+<div id="site">
+<!-- An AI-punk love letter to everyone who ever typed PRINT.
+     If you found this in View Source, greetz from Detroit. -->
+<a class="skip" href="#main">Skip to the Workbench link</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  <symbol id="terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m6 9 3 3-3 3m6 0h5"/></symbol>
+  <symbol id="box" viewBox="0 0 24 24"><path d="m12 2 10 5v10l-10 5-10-5V7zM2 7l10 5 10-5m-10 5v10M7 4.5l10 5"/></symbol>
+  <symbol id="window" viewBox="0 0 24 24"><path d="M10 20H3V4h18v8M3 8h18M6 6h.2m2.8 0h.2M12 12l3 10 2-4 5-2z"/></symbol>
+  <symbol id="windows" viewBox="0 0 24 24"><path d="M3 5l18-3v20L3 19zM3 12h18M11 4v16"/></symbol>
+  <symbol id="usb" viewBox="0 0 24 24"><path d="M6 9h12v10q0 3-3 3H9q-3 0-3-3zM8 9V2h8v7m-5-4v1m2-1v1m-2 11h2"/></symbol>
+  <symbol id="mac" viewBox="0 0 24 24"><path d="M8 8H5a3 3 0 1 1 3-3v14a3 3 0 1 1-3-3h14a3 3 0 1 1-3 3V5a3 3 0 1 1 3 3z"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></symbol>
+  <symbol id="heart" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M2 2h4v1h1v1h2V3h1V2h4v1h1v1h1v4h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1H9v1H7v-1H6v-1H5v-1H4v-1H3v-1H2V9H1V8H0V4h1V3h1z"/></symbol>
+</defs>
+</svg>
+<header>
+  <nav class="wrap" aria-label="Page navigation">
+    <a class="logo" href="#top" aria-label="Luminosity, back to top"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="7" fill="#cdff52"/><path d="M5 8h5v8l6-8h6l-8 10 8 10h-6l-6-8v8H5zm15 4h6l6 6-6 6h-6l6-6z" fill="#10101c"/></svg>LUMINOSITY</a>
+    <div class="navlinks">
+      <a class="quick" href="#start">Quick start</a>
+      <a class="get" href="#downloads">Downloads</a>
+      <a class="get" href="https://luminosity.gumroad.com/">Gumroad</a>
+      <a href="https://github.com/unixarcade/Kradbasic"><svg class="ico" aria-hidden="true"><use href="#code"/></svg><span>GitHub</span></a>
+      <a class="support" href="https://cash.app/$unixarcade"><svg class="ico" aria-hidden="true"><use href="#heart"/></svg>Support</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <noscript><p>Turn on JavaScript for the live editor or choose a download below to use KRAD BASIC offline.</p></noscript>
+  <section class="hero" aria-label="KRAD BASIC">
+    <div class="scene" aria-hidden="true">
+      <canvas width="640" height="360"></canvas>
+      <div class="heart"><svg viewBox="8 4 112 43" aria-hidden="true"><g transform="translate(10 7)" shape-rendering="crispEdges"><path fill="#fff8f2" d="M1 2h6v1H1zM101 2h6v1H101zM5 3h11v1H5zM92 3h11v1H92zM8 4h14v1H8zM86 4h14v1H86zM11 5h16v1H11zM81 5h16v1H81zM19 6h12v1H19zM77 6h12v1H77zM27 7h7v1H27zM74 7h7v1H74zM30 8h7v1H30zM71 8h7v1H71zM33 9h5v1H33zM44 9h4v1H44zM60 9h4v1H60zM70 9h5v1H70zM36 10h1v1H36zM42 10h4v1H42zM62 10h4v1H62zM71 10h1v1H71zM41 11h3v1H41zM64 11h3v1H64zM5 12h5v1H5zM41 12h2v1H41zM65 12h2v1H65zM98 12h5v1H98zM11 13h1v1H11zM40 13h2v1H40zM66 13h2v1H66zM96 13h1v1H96zM40 14h1v1H40zM67 14h1v1H67zM48 15h1v1H48zM59 15h1v1H59zM40 16h1v1H40zM67 16h1v1H67zM10 20h6v1H10zM92 20h6v1H92zM16 21h4v1H16zM88 21h4v1H88zM44 24h1v1H44zM63 24h1v1H63zM45 25h1v1H45zM62 25h1v1H62zM16 26h6v1H16zM86 26h6v1H86zM26 27h5v1H26zM77 27h5v1H77zM41 29h3v1H41zM64 29h3v1H64zM36 30h6v1H36zM66 30h6v1H66zM24 31h16v1H24zM68 31h16v1H68zM30 32h8v1H30zM70 32h8v1H70z"/><path fill="#252078" d="M1 1h6v1H1zM101 1h6v1H101zM0 2h1v1H0zM7 2h9v1H7zM92 2h9v1H92zM107 2h1v1H107zM1 3h1v1H1zM16 3h7v1H16zM85 3h7v1H85zM106 3h1v1H106zM2 4h1v1H2zM23 4h5v1H23zM80 4h5v1H80zM105 4h1v1H105zM2 5h2v1H2zM28 5h4v1H28zM76 5h4v1H76zM104 5h2v1H104zM3 6h2v1H3zM32 6h4v1H32zM72 6h4v1H72zM103 6h2v1H103zM4 7h2v1H4zM36 7h2v1H36zM70 7h2v1H70zM102 7h2v1H102zM4 8h3v1H4zM38 8h1v1H38zM69 8h1v1H69zM101 8h3v1H101zM5 9h2v1H5zM101 9h2v1H101zM5 10h5v1H5zM17 10h1v1H17zM90 10h1v1H90zM98 10h5v1H98zM5 11h7v1H5zM19 11h1v1H19zM88 11h1v1H88zM96 11h7v1H96zM4 12h1v1H4zM10 12h5v1H10zM20 12h2v1H20zM86 12h2v1H86zM93 12h5v1H93zM103 12h1v1H103zM5 13h2v1H5zM12 13h5v1H12zM23 13h1v1H23zM84 13h1v1H84zM91 13h5v1H91zM101 13h2v1H101zM7 14h1v1H7zM14 14h4v1H14zM25 14h1v1H25zM82 14h1v1H82zM90 14h4v1H90zM100 14h1v1H100zM8 15h1v1H8zM16 15h4v1H16zM88 15h4v1H88zM99 15h1v1H99zM9 16h3v1H9zM18 16h4v1H18zM86 16h4v1H86zM96 16h3v1H96zM12 17h3v1H12zM20 17h4v1H20zM84 17h4v1H84zM93 17h3v1H93zM15 18h4v1H15zM24 18h5v1H24zM79 18h5v1H79zM89 18h4v1H89zM10 19h6v1H10zM19 19h3v1H19zM32 19h1v1H32zM75 19h1v1H75zM86 19h3v1H86zM92 19h6v1H92zM9 20h1v1H9zM16 20h8v1H16zM84 20h8v1H84zM98 20h1v1H98zM10 21h2v1H10zM20 21h6v1H20zM28 21h5v1H28zM75 21h5v1H75zM82 21h6v1H82zM96 21h2v1H96zM12 22h1v1H12zM20 22h5v1H20zM83 22h5v1H83zM95 22h1v1H95zM13 23h1v1H13zM20 23h5v1H20zM83 23h5v1H83zM94 23h1v1H94zM14 24h3v1H14zM24 24h3v1H24zM81 24h3v1H81zM91 24h3v1H91zM16 25h4v1H16zM23 25h6v1H23zM79 25h6v1H79zM88 25h4v1H88zM15 26h1v1H15zM22 26h14v1H22zM72 26h14v1H72zM92 26h1v1H92zM16 27h2v1H16zM21 27h5v1H21zM36 27h5v1H36zM43 27h1v1H43zM64 27h1v1H64zM67 27h5v1H67zM82 27h5v1H82zM90 27h2v1H90zM18 28h1v1H18zM43 28h1v1H43zM64 28h1v1H64zM89 28h1v1H89zM19 29h1v1H19zM44 29h1v1H44zM63 29h1v1H63zM88 29h1v1H88zM20 30h3v1H20zM34 30h1v1H34zM42 30h2v1H42zM64 30h2v1H64zM73 30h1v1H73zM85 30h3v1H85zM23 31h1v1H23zM40 31h2v1H40zM66 31h2v1H66zM84 31h1v1H84zM24 32h2v1H24zM39 32h1v1H39zM68 32h1v1H68zM82 32h2v1H82zM26 33h1v1H26zM38 33h1v1H38zM69 33h1v1H69zM81 33h1v1H81zM27 34h1v1H27zM37 34h1v1H37zM70 34h1v1H70zM80 34h1v1H80zM28 35h3v1H28zM36 35h1v1H36zM71 35h1v1H71zM77 35h3v1H77zM31 36h5v1H31zM72 36h5v1H72z"/><path fill="#3B4DE4" d="M7 8h3v1H7zM14 8h1v1H14zM93 8h1v1H93zM98 8h3v1H98zM7 9h6v1H7zM16 9h2v1H16zM90 9h2v1H90zM95 9h6v1H95zM10 10h7v1H10zM18 10h2v1H18zM27 10h1v1H27zM80 10h1v1H80zM88 10h2v1H88zM91 10h7v1H91zM12 11h7v1H12zM20 11h2v1H20zM30 11h2v1H30zM76 11h2v1H76zM86 11h2v1H86zM89 11h7v1H89zM15 12h5v1H15zM22 12h2v1H22zM33 12h3v1H33zM72 12h3v1H72zM84 12h2v1H84zM88 12h5v1H88zM17 13h6v1H17zM24 13h2v1H24zM82 13h2v1H82zM85 13h6v1H85zM18 14h1v1H18zM24 14h1v1H24zM26 14h2v1H26zM80 14h2v1H80zM83 14h1v1H83zM89 14h1v1H89zM9 15h3v1H9zM20 15h2v1H20zM28 15h2v1H28zM78 15h2v1H78zM86 15h2v1H86zM96 15h3v1H96zM12 16h5v1H12zM22 16h2v1H22zM31 16h5v1H31zM72 16h5v1H72zM84 16h2v1H84zM91 16h5v1H91zM15 17h5v1H15zM24 17h2v1H24zM35 17h1v1H35zM72 17h1v1H72zM82 17h2v1H82zM88 17h5v1H88zM19 18h1v1H19zM88 18h1v1H88zM22 19h1v1H22zM29 19h3v1H29zM76 19h3v1H76zM85 19h1v1H85zM24 20h2v1H24zM34 20h4v1H34zM70 20h4v1H70zM82 20h2v1H82zM26 21h2v1H26zM38 21h1v1H38zM69 21h1v1H69zM80 21h2v1H80zM29 22h11v1H29zM68 22h11v1H68zM14 23h3v1H14zM38 23h3v1H38zM67 23h3v1H67zM91 23h3v1H91zM17 24h7v1H17zM27 24h1v1H27zM40 24h2v1H40zM66 24h2v1H66zM80 24h1v1H80zM84 24h7v1H84zM20 25h3v1H20zM29 25h14v1H29zM65 25h14v1H65zM85 25h3v1H85zM36 26h8v1H36zM64 26h8v1H64zM41 27h2v1H41zM65 27h2v1H65zM30 28h13v1H30zM65 28h13v1H65zM20 29h21v1H20zM67 29h21v1H67zM23 30h11v1H23zM35 30h1v1H35zM72 30h1v1H72zM74 30h11v1H74zM38 32h1v1H38zM69 32h1v1H69zM33 33h5v1H33zM70 33h5v1H70zM28 34h9v1H28zM71 34h9v1H71zM31 35h5v1H31zM72 35h5v1H72z"/><path fill="#36A9FF" d="M2 3h2v1H2zM104 3h2v1H104zM3 4h3v1H3zM102 4h3v1H102zM4 5h4v1H4zM100 5h4v1H100zM5 6h5v1H5zM98 6h5v1H98zM6 7h6v1H6zM96 7h6v1H96zM10 8h4v1H10zM15 8h2v1H15zM18 8h1v1H18zM89 8h1v1H89zM91 8h2v1H91zM94 8h4v1H94zM13 9h3v1H13zM18 9h3v1H18zM24 9h1v1H24zM83 9h1v1H83zM87 9h3v1H87zM92 9h3v1H92zM20 10h3v1H20zM28 10h1v1H28zM79 10h1v1H79zM85 10h3v1H85zM22 11h3v1H22zM32 11h1v1H32zM75 11h1v1H75zM83 11h3v1H83zM24 12h2v1H24zM82 12h2v1H82zM7 13h2v1H7zM26 13h2v1H26zM80 13h2v1H80zM99 13h2v1H99zM8 14h4v1H8zM19 14h2v1H19zM28 14h2v1H28zM78 14h2v1H78zM87 14h2v1H87zM96 14h4v1H96zM12 15h4v1H12zM22 15h3v1H22zM30 15h6v1H30zM72 15h6v1H72zM83 15h3v1H83zM92 15h4v1H92zM17 16h1v1H17zM24 16h3v1H24zM81 16h3v1H81zM90 16h1v1H90zM26 17h2v1H26zM80 17h2v1H80zM29 18h1v1H29zM78 18h1v1H78zM23 19h2v1H23zM33 19h4v1H33zM48 19h1v1H48zM59 19h1v1H59zM71 19h4v1H71zM83 19h2v1H83zM26 20h3v1H26zM79 20h3v1H79zM12 21h2v1H12zM94 21h2v1H94zM13 22h7v1H13zM88 22h7v1H88zM17 23h3v1H17zM88 23h3v1H88zM28 24h2v1H28zM31 24h9v1H31zM68 24h9v1H68zM78 24h2v1H78zM18 27h2v1H18zM31 27h5v1H31zM72 27h5v1H72zM88 27h2v1H88zM19 28h11v1H19zM78 28h11v1H78zM26 32h2v1H26zM80 32h2v1H80zM27 33h6v1H27zM75 33h6v1H75z"/><path fill="#86EFFF" d="M4 3h1v1H4zM103 3h1v1H103zM6 4h2v1H6zM22 4h1v1H22zM85 4h1v1H85zM100 4h2v1H100zM8 5h3v1H8zM27 5h1v1H27zM80 5h1v1H80zM97 5h3v1H97zM10 6h9v1H10zM31 6h1v1H31zM76 6h1v1H76zM89 6h9v1H89zM12 7h15v1H12zM34 7h2v1H34zM72 7h2v1H72zM81 7h15v1H81zM17 8h1v1H17zM19 8h11v1H19zM37 8h1v1H37zM70 8h1v1H70zM78 8h11v1H78zM90 8h1v1H90zM21 9h3v1H21zM25 9h8v1H25zM75 9h8v1H75zM84 9h3v1H84zM23 10h4v1H23zM29 10h7v1H29zM72 10h7v1H72zM81 10h4v1H81zM25 11h5v1H25zM33 11h4v1H33zM71 11h4v1H71zM78 11h5v1H78zM26 12h7v1H26zM75 12h7v1H75zM9 13h2v1H9zM28 13h8v1H28zM72 13h8v1H72zM97 13h2v1H97zM12 14h2v1H12zM21 14h3v1H21zM30 14h6v1H30zM72 14h6v1H72zM84 14h3v1H84zM94 14h2v1H94zM25 15h3v1H25zM80 15h3v1H80zM27 16h4v1H27zM77 16h4v1H77zM28 17h7v1H28zM73 17h7v1H73zM20 18h4v1H20zM30 18h7v1H30zM71 18h7v1H71zM84 18h4v1H84zM25 19h4v1H25zM79 19h4v1H79zM29 20h5v1H29zM74 20h5v1H74zM14 21h2v1H14zM33 21h5v1H33zM70 21h5v1H70zM92 21h2v1H92zM25 22h4v1H25zM79 22h4v1H79zM25 23h13v1H25zM70 23h13v1H70zM30 24h1v1H30zM77 24h1v1H77zM20 27h1v1H20zM87 27h1v1H87zM28 32h2v1H28zM78 32h2v1H78z"/><path fill="#FFB1DB" d="M44 7h1v1H44zM48 7h1v1H48zM59 7h1v1H59zM63 7h1v1H63zM42 8h1v1H42zM50 8h1v1H50zM57 8h1v1H57zM65 8h1v1H65zM40 9h1v1H40zM51 9h1v1H51zM56 9h1v1H56zM67 9h1v1H67zM39 10h1v1H39zM52 10h1v1H52zM55 10h1v1H55zM68 10h1v1H68zM39 11h1v1H39zM68 11h1v1H68zM38 12h1v1H38zM69 12h1v1H69zM38 13h1v1H38zM69 13h1v1H69zM38 14h1v1H38zM69 14h1v1H69zM38 15h1v1H38zM69 15h1v1H69z"/><path fill="#FF68BF" d="M45 7h3v1H45zM60 7h3v1H60zM43 8h7v1H43zM58 8h7v1H58zM41 9h3v1H41zM48 9h3v1H48zM57 9h3v1H57zM64 9h3v1H64zM46 10h5v1H46zM57 10h5v1H57zM44 11h8v1H44zM56 11h8v1H56zM43 12h10v1H43zM55 12h10v1H55zM42 13h24v1H42zM41 14h26v1H41zM40 15h7v1H40zM61 15h7v1H61zM41 16h4v1H41zM63 16h4v1H63zM40 17h5v1H40zM63 17h5v1H63zM40 18h5v1H40zM63 18h5v1H63zM40 19h3v1H40zM65 19h3v1H65zM40 20h2v1H40zM66 20h2v1H66zM46 26h1v1H46zM61 26h1v1H61zM47 27h1v1H47zM60 27h1v1H60zM48 28h1v1H48zM59 28h1v1H59zM49 29h1v1H49zM58 29h1v1H58zM50 30h1v1H50zM57 30h1v1H57zM51 31h1v1H51zM56 31h1v1H56z"/><path fill="#FF267F" d="M40 10h2v1H40zM51 10h1v1H51zM56 10h1v1H56zM66 10h2v1H66zM40 11h1v1H40zM52 11h4v1H52zM67 11h1v1H67zM39 12h2v1H39zM53 12h2v1H53zM67 12h2v1H67zM39 13h1v1H39zM68 13h1v1H68zM39 14h1v1H39zM68 14h1v1H68zM39 15h1v1H39zM50 15h8v1H50zM68 15h1v1H68zM39 16h1v1H39zM45 16h2v1H45zM50 16h8v1H50zM61 16h2v1H61zM68 16h1v1H68zM39 17h1v1H39zM45 17h2v1H45zM50 17h8v1H50zM61 17h2v1H61zM68 17h1v1H68zM45 18h2v1H45zM50 18h8v1H50zM61 18h2v1H61zM43 19h4v1H43zM50 19h2v1H50zM53 19h2v1H53zM56 19h2v1H56zM61 19h4v1H61zM42 20h1v1H42zM45 20h8v1H45zM55 20h8v1H55zM65 20h1v1H65zM42 21h2v1H42zM45 21h18v1H45zM64 21h2v1H64zM43 22h2v1H43zM63 22h2v1H63zM44 23h2v1H44zM62 23h2v1H62zM45 24h2v1H45zM61 24h2v1H61zM46 25h2v1H46zM60 25h2v1H60zM47 26h2v1H47zM59 26h2v1H59zM48 27h2v1H48zM58 27h2v1H58zM49 28h2v1H49zM57 28h2v1H57zM50 29h2v1H50zM56 29h2v1H56zM51 30h2v1H51zM55 30h2v1H55zM52 31h4v1H52zM53 32h2v1H53z"/><path fill="#E31064" d="M44 6h5v1H44zM59 6h5v1H59zM42 7h2v1H42zM49 7h2v1H49zM57 7h2v1H57zM64 7h2v1H64zM40 8h2v1H40zM51 8h1v1H51zM56 8h1v1H56zM66 8h2v1H66zM39 9h1v1H39zM52 9h1v1H52zM55 9h1v1H55zM68 9h1v1H68zM38 10h1v1H38zM53 10h2v1H53zM69 10h1v1H69zM38 11h1v1H38zM69 11h1v1H69zM37 12h1v1H37zM70 12h1v1H70zM37 13h1v1H37zM70 13h1v1H70zM37 14h1v1H37zM70 14h1v1H70zM37 15h1v1H37zM70 15h1v1H70zM37 16h2v1H37zM69 16h2v1H69zM37 17h2v1H37zM69 17h2v1H69zM38 18h2v1H38zM68 18h2v1H68zM38 19h2v1H38zM68 19h2v1H68zM39 20h1v1H39zM43 20h2v1H43zM63 20h2v1H63zM68 20h1v1H68zM40 21h2v1H40zM44 21h1v1H44zM63 21h1v1H63zM66 21h2v1H66zM41 22h2v1H41zM45 22h18v1H45zM65 22h2v1H65zM42 23h2v1H42zM46 23h16v1H46zM64 23h2v1H64zM43 24h1v1H43zM64 24h1v1H64zM44 25h1v1H44zM63 25h1v1H63zM45 26h1v1H45zM62 26h1v1H62zM46 27h1v1H46zM61 27h1v1H61zM47 28h1v1H47zM60 28h1v1H60zM48 29h1v1H48zM59 29h1v1H59zM49 30h1v1H49zM58 30h1v1H58zM50 31h1v1H50zM57 31h1v1H57zM51 32h2v1H51zM55 32h2v1H55zM52 33h4v1H52zM53 34h2v1H53z"/><path fill="#990457" d="M47 24h14v1H47zM48 25h12v1H48zM49 26h10v1H49zM50 27h8v1H50zM51 28h6v1H51zM52 29h4v1H52zM53 30h2v1H53z"/><path fill="#0a0917" d="M44 5h5v1H44zM59 5h5v1H59zM42 6h2v1H42zM49 6h2v1H49zM57 6h2v1H57zM64 6h2v1H64zM40 7h2v1H40zM51 7h1v1H51zM56 7h1v1H56zM66 7h2v1H66zM39 8h1v1H39zM52 8h1v1H52zM55 8h1v1H55zM68 8h1v1H68zM38 9h1v1H38zM53 9h2v1H53zM69 9h1v1H69zM37 10h1v1H37zM70 10h1v1H70zM37 11h1v1H37zM70 11h1v1H70zM36 12h1v1H36zM71 12h1v1H71zM36 13h1v1H36zM71 13h1v1H71zM36 14h1v1H36zM71 14h1v1H71zM36 15h1v1H36zM47 15h1v1H47zM49 15h1v1H49zM58 15h1v1H58zM60 15h1v1H60zM71 15h1v1H71zM36 16h1v1H36zM47 16h3v1H47zM58 16h3v1H58zM71 16h1v1H71zM36 17h1v1H36zM47 17h3v1H47zM58 17h3v1H58zM71 17h1v1H71zM37 18h1v1H37zM47 18h3v1H47zM58 18h3v1H58zM70 18h1v1H70zM37 19h1v1H37zM47 19h1v1H47zM49 19h1v1H49zM52 19h1v1H52zM55 19h1v1H55zM58 19h1v1H58zM60 19h1v1H60zM70 19h1v1H70zM38 20h1v1H38zM53 20h2v1H53zM69 20h1v1H69zM39 21h1v1H39zM68 21h1v1H68zM40 22h1v1H40zM67 22h1v1H67zM41 23h1v1H41zM66 23h1v1H66zM42 24h1v1H42zM65 24h1v1H65zM43 25h1v1H43zM64 25h1v1H64zM44 26h1v1H44zM63 26h1v1H63zM45 27h1v1H45zM62 27h1v1H62zM46 28h1v1H46zM61 28h1v1H61zM47 29h1v1H47zM60 29h1v1H60zM48 30h1v1H48zM59 30h1v1H59zM49 31h1v1H49zM58 31h1v1H58zM50 32h1v1H50zM57 32h1v1H57zM51 33h1v1H51zM56 33h1v1H56zM52 34h1v1H52zM55 34h1v1H55zM53 35h2v1H53z"/></g></svg></div>
+    </div>
+    <div class="wrap intro">
+      <div class="version">SIGNAL 1.0.2 <span>/ DETROIT, MI</span></div>
+      <h1 aria-label="KRAD BASIC"><svg viewBox="0 0 31 8" focusable="false" aria-hidden="true"><path d="M0 0h2v1H0zM5 0h2v1H5zM8 0h6v1H8zM17 0h5v1H17zM24 0h6v1H24zM0 1h2v1H0zM4 1h2v1H4zM8 1h7v1H8zM16 1h7v1H16zM24 1h7v1H24zM0 2h2v1H0zM3 2h2v1H3zM8 2h2v1H8zM13 2h2v1H13zM16 2h2v1H16zM21 2h2v1H21zM24 2h2v1H24zM29 2h2v1H29zM0 3h4v1H0zM8 3h7v1H8zM16 3h2v1H16zM21 3h2v1H21zM24 3h2v1H24zM29 3h2v1H29zM0 4h5v1H0zM8 4h6v1H8zM16 4h7v1H16zM24 4h2v1H24zM29 4h2v1H29zM0 5h2v1H0zM3 5h3v1H3zM8 5h2v1H8zM11 5h3v1H11zM16 5h7v1H16zM24 5h2v1H24zM29 5h2v1H29zM0 6h2v1H0zM4 6h3v1H4zM8 6h2v1H8zM12 6h3v1H12zM16 6h2v1H16zM21 6h2v1H21zM24 6h7v1H24zM0 7h2v1H0zM5 7h2v1H5zM8 7h2v1H8zM13 7h2v1H13zM16 7h2v1H16zM21 7h2v1H21zM24 7h6v1H24z"/></svg><svg viewBox="0 0 36 8" focusable="false" aria-hidden="true"><path d="M0 0h6v1H0zM9 0h5v1H9zM17 0h6v1H17zM24 0h4v1H24zM30 0h6v1H30zM0 1h7v1H0zM8 1h7v1H8zM16 1h7v1H16zM24 1h4v1H24zM29 1h7v1H29zM0 2h2v1H0zM5 2h2v1H5zM8 2h2v1H8zM13 2h2v1H13zM16 2h2v1H16zM25 2h2v1H25zM29 2h2v1H29zM0 3h6v1H0zM8 3h2v1H8zM13 3h2v1H13zM16 3h6v1H16zM25 3h2v1H25zM29 3h2v1H29zM0 4h7v1H0zM8 4h7v1H8zM17 4h6v1H17zM25 4h2v1H25zM29 4h2v1H29zM0 5h2v1H0zM5 5h2v1H5zM8 5h7v1H8zM21 5h2v1H21zM25 5h2v1H25zM29 5h2v1H29zM0 6h7v1H0zM8 6h2v1H8zM13 6h2v1H13zM16 6h7v1H16zM24 6h4v1H24zM29 6h7v1H29zM0 7h6v1H0zM8 7h2v1H8zM13 7h2v1H13zM16 7h6v1H16zM24 7h4v1H24zM30 7h6v1H30z"/></svg></h1>
+      <p>A free BASIC workbench in your browser. Bring old programs back to life, build a VB6 form, or ship a Windows EXE.</p>
+      <div class="buttons">
+        <a class="btn primary" href="#run"><svg class="ico" aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" stroke="none" d="M3 1 18 10 3 19Z"/></svg>Launch Workbench</a>
+        <a class="btn" href="#downloads"><svg class="ico" aria-hidden="true"><use href="#download"/></svg>Downloads</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="start" aria-labelledby="start-title">
+    <h2 id="start-title">Quick start</h2>
+    <div class="steps">
+      <article><h3><svg class="ico" aria-hidden="true"><use href="#terminal"/></svg>Run your first program</h3>
+        <p><a href="#run">Open the Workbench</a> and press <kbd>F5</kbd> or tap <strong>Run</strong>. Change the text in <code>PRINT</code> and run it again. Pick <strong>Book</strong> for lessons.</p>
+      </article>
+      <article><h3><svg class="ico" aria-hidden="true"><use href="#window"/></svg>Spin up a VB6 form</h3>
+        <p>Choose <strong>77 Lucky</strong>, then <strong>Run</strong> and <strong>Spin</strong>. Switch between Design and Code to see what makes that button work.</p>
+      </article>
+      <article><h3><svg class="ico" aria-hidden="true"><use href="#box"/></svg>Share what you built</h3>
+        <p>Save a <code>.krad</code> project to keep editing. Use <strong>More → Build app</strong> for standalone HTML or <strong>Build EXE</strong> for an unsigned Windows x64 app.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" id="downloads" aria-labelledby="download-title">
+    <div class="wrap">
+      <div class="sectionline">
+        <h2 id="download-title">Downloads</h2>
+        <a class="minor" href="https://github.com/unixarcade/Kradbasic#readme">Readme &amp; checksums ↗</a>
+      </div>
+      <p class="note" style="border:0;padding:0">Choose one of four free downloads for offline use. For a jump drive, pick Portable / USB.</p>
+      <ul class="editions">
+      <li><a href="./KradBasic_Signal_Setup.msi" download><svg class="ico" aria-hidden="true"><use href="#windows"/></svg><span class="edition"><strong>Windows installer</strong><span>Copy the MSI to your PC. Run it, then open KRAD BASIC Signal from Start.</span></span><span class="size">MSI<small>23.5 MiB</small></span><svg class="ico arrow" aria-hidden="true"><use href="#download"/></svg></a></li>
+      <li><a href="./KradBasic_Signal_USB.zip" download><svg class="ico" aria-hidden="true"><use href="#usb"/></svg><span class="edition"><strong>Portable / USB</strong><span>Extract the whole ZIP and open START-HERE.html. No installation needed.</span></span><span class="size">ZIP<small>22.0 MiB</small></span><svg class="ico arrow" aria-hidden="true"><use href="#download"/></svg></a></li>
+      <li><a href="./KradBasic_Signal_Mac.zip" download><svg class="ico" aria-hidden="true"><use href="#mac"/></svg><span class="edition"><strong>macOS</strong><span>Unzip and open START-HERE.html on Intel or Apple silicon.</span></span><span class="size">ZIP<small>21.1 MiB</small></span><svg class="ico arrow" aria-hidden="true"><use href="#download"/></svg></a></li>
+      <li><a href="./KradBasic_Signal_Linux.tar.xz" download><svg class="ico" aria-hidden="true"><use href="#terminal"/></svg><span class="edition"><strong>Linux portable</strong><span>Unpack and run ./kradbasic or open START-HERE.html.</span></span><span class="size">TAR.XZ<small>5.1 MiB</small></span><svg class="ico arrow" aria-hidden="true"><use href="#download"/></svg></a></li>
+      </ul>
+      <p class="note">Signal supports selected QBasic, QB64 and VB6 features, plus KRAD ASM in a virtual machine. Try older projects on a copy. Windows EXE builds include the interpreter and open in your browser.</p>
+    </div>
+  </section>
+  <section class="wrap soon" aria-labelledby="soon-title">
+    <div>
+      <h2 id="soon-title">More editions on the way</h2>
+      <p>Other KRAD BASIC editions and supporter extras are planned for Gumroad. Separate book downloads may follow. For lessons right now, open <strong>Book</strong> in the Workbench.</p>
+    </div>
+    <a class="btn" href="https://luminosity.gumroad.com/">Visit Luminosity on Gumroad <span aria-hidden="true">↗</span></a>
+  </section>
+</main>
+<footer class="wrap">
+  <div class="credit">
+    <div>Made in Detroit by <a href="https://luminosity.livejournal.com/">Luminosity · LiveJournal</a></div>
+    <div class="footlinks">
+      <a class="support" href="https://cash.app/$unixarcade"><svg class="ico" aria-hidden="true"><use href="#heart"/></svg>Cash App · $unixarcade</a>
+      <a href="https://github.com/unixarcade/Kradbasic">GitHub</a>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+</div>
+<section id="run" hidden aria-label="Live KRAD BASIC Workbench">
+  <div class="livebar">
+    <a href="#top">← KRAD BASIC</a>
+    <span>Signal 1.0.2</span>
+    <a href="#downloads">Downloads</a>
+  </div>
+  <div id="boot">
+    <div class="console">
+      <div class="version">KRAD BASIC / SIGNAL</div>
+      <h2 id="phase" role="status">Opening Workbench</h2>
+      <p id="detail">Loading the editor from the portable ZIP…</p>
+      <div id="recover" hidden>
+        <p>To run offline, extract the <a href="#downloads">portable ZIP</a> and open <strong>START-HERE.html</strong>.</p>
+        <button class="btn" id="retry" type="button">Try again</button>
+      </div>
+      <label id="local" hidden>Choose KradBasic_Signal_USB.zip
+        <input type="file" id="pick" accept=".zip,application/zip">
+      </label>
+    </div>
+  </div>
+</section>
+<script>
+/* Signal 1.0.2. The portable release contains the complete offline Workbench.
+   Request only that entry. A static host that ignores Range can return the full ZIP.
+   Update the entry offsets and compressed SHA-256 together for a new USB build. */
+(() => {
+  'use strict';
+  const start = 4477909, end = 11246981, length = 17799352;
+  const hash = '809b184a0f31ee1352bf84dbeb01f3ca4f1c000d6d7ef2c2c0de456e23f0abdd';
+  const byId = id => document.getElementById(id);
+  const site = byId('site'), run = byId('run'), boot = byId('boot');
+  const title = document.title;
+  const zip = document.querySelector('a[download][href$="_USB.zip"]').href;
+  let frame, job, url;
+  function status(heading, detail, retry = false, pick = false) {
+    byId('phase').textContent = heading;
+    byId('detail').textContent = detail;
+    byId('recover').hidden = !retry;
+    byId('retry').hidden = location.protocol === 'file:';
+    byId('local').hidden = !pick;
+  }
+  async function entry(signal) {
+    let r;
+    try {
+      r = await fetch(zip, {headers:{Range:'bytes='+start+'-'+(end-1)},signal});
+    } catch (error) {
+      if (signal.aborted) throw error;
+    }
+    if (!r || ![200,206].includes(r.status)) r = await fetch(zip,{signal});
+    if (!r.ok) throw Error('The portable ZIP could not be reached.');
+    const bytes = await r.blob();
+    return r.status === 206 ? bytes : bytes.slice(start,end);
+  }
+  async function launch(file) {
+    if (job || frame) return;
+    const canOpen = window.DecompressionStream && window.crypto && crypto.subtle;
+    if (!canOpen) {
+      status('Try the portable edition','This browser cannot unpack the live editor here. Use a recent browser over HTTPS or run the extracted editor.',true);
+      return;
+    }
+    if (!file && location.protocol === 'file:') {
+      status('Open a local copy','Choose the Signal USB ZIP on this device, or open the homepage on GitHub Pages.',false,true);
+      return;
+    }
+    const task = new AbortController();
+    job = task;
+    const timeout = setTimeout(()=>task.abort(),90000);
+    try {
+      status('Opening Workbench','Loading the editor from the portable ZIP…');
+      const data = file ? file.slice(start,end) : await entry(task.signal);
+      const digest = await crypto.subtle.digest('SHA-256',await data.arrayBuffer());
+      const hex = Array.from(new Uint8Array(digest), b=>b.toString(16).padStart(2,'0')).join('');
+      if (data.size !== end-start || hex !== hash) throw Error('That ZIP does not match this Signal release.');
+      // A gzip envelope lets the browser decode the verified raw DEFLATE entry.
+      const gzip = new Blob([new Uint8Array([31,139,8,0,0,0,0,0,0,255]),data,new Uint8Array([224,135,124,203,184,152,15,1])]);
+      const decoded = gzip.stream().pipeThrough(new DecompressionStream('gzip'));
+      const app = await new Response(decoded,{headers:{'Content-Type':'text/html;charset=utf-8'}}).blob();
+      if (app.size !== length) throw Error('The editor file was incomplete.');
+      if (job !== task) return;
+      if (task.signal.aborted) throw Error('Timeout');
+      status('Starting Signal','Opening the editor…');
+      url = URL.createObjectURL(app);
+      frame = document.createElement('iframe');
+      frame.title = 'KRAD BASIC Signal Workbench';
+      frame.allow = 'fullscreen; clipboard-write';
+      frame.onload = () => {
+        let ready = true;
+        try { ready = !!frame.contentWindow.KradWorkbench; } catch (_) { /* Local file origins may be isolated. */ }
+        if (!ready) {
+          frame.remove(); frame = null;
+          URL.revokeObjectURL(url);
+          status('Could not start the editor','Try opening the portable edition in your browser.',true);
+          return;
+        }
+        boot.hidden = true;
+        if (!run.hidden) frame.focus();
+      };
+      frame.src = url;
+      run.appendChild(frame);
+    } catch (err) {
+      if (job!==task) return;
+      const message = task.signal.aborted ? 'Loading took too long. Check the connection.' :
+        (err.message.startsWith('That ZIP') ? err.message : 'Could not load the editor from the portable package.');
+      status('Signal interrupted',message,true,true);
+    } finally {
+      clearTimeout(timeout);
+      if (job===task) job = null;
+    }
+  }
+  function route() {
+    const open = location.hash==='#run';
+    run.hidden=!open;
+    site.hidden=open;
+    document.title = open ? 'Workbench • KRAD BASIC Signal' : title;
+    if (open) {
+      window.scrollTo(0,0);
+      if (frame) frame.focus();
+      else { run.querySelector('a').focus(); launch(); }
+    } else {
+      if (job) { job.abort(); job = null; }
+      const anchor = byId(location.hash.slice(1));
+      if (anchor && anchor !== run) anchor.scrollIntoView();
+    }
+  }
+  byId('retry').onclick=()=>launch();
+  byId('pick').onchange=e=>{
+    const file=e.target.files[0];
+    e.target.value='';
+    if (file) launch(file);
+  };
+  window.addEventListener('hashchange',route);
+  route();
+})();
+</script>
+<script>
+// A 640-pixel Detroit riverfront. Draw once, with a fixed seed for the window lights.
+(() => {
+  const ctx = document.querySelector('canvas').getContext('2d');
+  if (!ctx) return;
+  let seed = 313;
+  const rand = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const int = n => Math.floor(rand() * n);
+  function box(x,y,w,h,c) {
+    ctx.fillStyle = c;
+    ctx.fillRect(Math.floor(x),Math.floor(y),Math.ceil(w),Math.ceil(h));
+  }
+  function grad(y,h,colors) {
+    const g = ctx.createLinearGradient(0,y,0,y+h);
+    colors.forEach((c,i) => g.addColorStop(i/(colors.length-1), c));
+    return g;
+  }
+  const night = '#0a0a16', light = ['#6486d9','#ef557f','#b3388e','#66f3f2','#ffc07c'];
+  box(0,0,640,280,grad(0,280,['#0b0b1a','#1e1542','#492062','#bb3685','#ff825a']));
+  const glow = ctx.createRadialGradient(313,161,68,313,161,197);
+  glow.addColorStop(0,'#ff49798c');
+  glow.addColorStop(1,'#fb447400');
+  box(0,0,640,280,glow);
+  for (let i=0;i<225;i++) {
+    const x=int(640),y=int(196),c=['#76f7ff','#f978d8','#fff6da','#a496e0'][int(4)];
+    ctx.globalAlpha = .3+rand()*.65;
+    box(x,y,1,1,c);
+    if(i%17===0) { box(x-2,y,5,1,c);box(x,y-3,1,7,c); }
+  }
+  ctx.globalAlpha=1;
+  for (const [x,y,w] of [[164,66,41],[488,37,70],[82,130,42],[390,60,29]]) {
+    for (let i=0;i<w;i++) {
+      ctx.globalAlpha=(1-i/w)*.86;
+      box(x+i,y-Math.floor(i*.42),1,1,'#91eafa');
+    }
+    ctx.globalAlpha=1;
+    box(x-1,y,3,1,'#fefaff');box(x,y-1,1,3,'#ffffff');
+  }
+  const sun = grad(70,187,['#fff7b6','#ffb962','#ff636d','#ff3696','#f119a6']);
+  for (let y=-95;y<=95;y++) {
+    if(y>-16 && (y+16)%11 < 1+Math.floor((y+16)/20)) continue;
+    const dx=Math.round(Math.sqrt(95*95-y*y));
+    box(313-dx,165+y,2*dx,1,sun);
+  }
+  for(let i=0;i<55;i++) box(int(640),166+int(87),10+int(94),1+int(2),'#ff96b040');
+  for(let layer=0;layer<3;layer++) {
+    for(let x=0;x<640;) {
+      const w=9+int(17),h=15+int(23)+int(Math.min(92,Math.abs(x-311)*.44))+(2-layer)*12,y=273-h;
+      const ink=['#8c2b6e','#3a1b55','#17132d'][layer];
+      box(x,y,w,h,ink);
+      box(x+2,y-4,w-5,5,ink);
+      if(rand()>.57) {
+        box(x+4,y-16,1,13,ink);box(x+4,y-17,1,1,'#ff6a94');
+      }
+      if(layer===2) {
+        box(x,y,1,h,'#723572');
+        for(let k=x+3;k<x+w-2;k+=4)
+          for(let j=y+4;j<270;j+=5)
+            if(rand()>.6) box(k,j,2,1,light[int(5)]);
+      }
+      x+=w-1;
+    }
+  }
+  // The bridge cables, deck and pair of steel towers.
+  for (let x=0;x<329;x++) {
+    const t=(x-116)/134, y=162+Math.round(219*t*(1-t));
+    const deck=236+Math.round(Math.abs(x-183)*.10);
+    if(t>-.8) {
+      const wire=t<0 ? 162+Math.round(-t*107) : t>1 ? 162+Math.round((t-1)*148) : y;
+      if(wire<deck){
+        box(x,wire,1,2,night);
+        if(x%7===0) box(x,wire,1,deck-wire,night);
+      }
+    }
+    box(x,deck,1,6,night);
+    if(x%8===0) box(x,deck,1,1,'#fed791');
+  }
+  for (const x of [116,250]) {
+    for(const p of [x-5,x+3]) {box(p,157,3,117,night);box(p,156,2,2,'#ff508e')}
+    for(let y=162;y<240;y+=16) box(x-5,y,10,3,night);
+  }
+  // Renaissance Center, downtown and the river.
+  function tower(x,y,w,edge) {
+    box(x,y,w,275-y,night);box(x+1,y-3,w-2,3,night);
+    box(x+2,y-4,w-4,2,edge);box(x+1,y+2,2,266-y,'#382d68');
+    box(x+w-3,y,1,265-y,'#4f3c89');
+    for(let i=y+4;i<270;i+=4) {
+      box(x+4,i,w-9,1,i%3?'#303463':'#754184');
+      if(rand()>.43) box(x+4+int(w-12),i,3,1,edge);
+    }
+  }
+  tower(418,153,32,'#f963a9');tower(475,145,28,'#fd75b5');
+  tower(445,110,34,'#60e8ed');box(450,100,24,6,night);box(454,98,16,3,'#e24998');
+  tower(428,174,26,'#63ebea');tower(466,171,28,'#63ebea');
+  box(536,135,22,139,night);box(540,126,14,10,night);box(546,103,2,26,night);box(546,103,2,2,'#ff60b6');
+  for(let i=538;i<557;i+=4)box(i,139,1,112,'#5b3977');
+  for(let x=0;x<640;) {
+    const w=8+int(23),h=6+int(21);
+    box(x,274-h,w,h,night);
+    if(rand()>.45) box(x+3,274-h,5+int(w-7),1,light[int(4)]);
+    x+=w-1;
+  }
+  box(0,271,640,10,night);
+  for(let i=0;i<119;i++)box(int(640),273+int(4),int(4)+1,1,light[int(5)]);
+  box(0,281,640,79,grad(281,79,['#412059','#171331','#100e23','#0a0a16']));
+  for(let i=0;i<1050;i++) {
+    const y=int(78),x=int(640),w=2+int(14);
+    ctx.globalAlpha = rand()*(1-y/78)*.98;
+    const c = Math.abs(x-311)<29+y*.9 ? light[1+int(2)] : (x>422 && x<490 ? '#4083bc' : night);
+    box(x,281+y,w,1,c);
+  }
+  ctx.globalAlpha = 1;
+})();
+</script>
+</body>
+</html>
